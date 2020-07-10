@@ -1,13 +1,18 @@
 import React from 'react'
 import { AuthContext } from '../Routes';
 import { Button, Text, View } from 'react-native';
+import Back from "../assets/settings"
+import UI from '../components/UI';
 
 const Test = () => {
 
     return (
-        <View>
+        <UI>
             <Text>Testing</Text>
-        </View>
+            <Back />
+            <Back />
+            <Back />
+        </UI>
     );
 }
 export default Test

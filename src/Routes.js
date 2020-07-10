@@ -1,12 +1,13 @@
 import * as React from 'react';
 import { Button, Text, TextInput, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 import { useLoginReducer } from './reducers/useLoginReducer';
 import SignIn from './containers/SignIn';
 import Splash from './components/Splash';
 import Home from './containers/Home';
 import Test from './containers/Test';
+import AppTour from './containers/AppTour';
 import AppTabs from './AppTabs';
 
 export const AuthContext = React.createContext();
@@ -71,12 +72,31 @@ const Routes = () => {
                     </Stack.Navigator>
                 ) : state.userToken == null ? (
                     // No token found, user isn't signed in
-                    <Stack.Navigator>
+                    <Stack.Navigator
+                        initialRouteName="AppTour"
+
+                    >
+                        <Stack.Screen
+                            name="AppTour"
+                            component={AppTour}
+                            options={{
+                                headerShown: false,
+                            }} />
                         <Stack.Screen
                             name="SignIn"
                             component={SignIn}
                             options={{
-                                title: 'Sign in',
+                                title: 'Log in',
+                                headerBackTitleVisible: false,
+                                headerStyle: {
+                                    backgroundColor: '#f4511e',
+                                },
+                                cardStyleInterpolator:
+                                    CardStyleInterpolators.forFadeFromBottomAndroid,
+                                headerTintColor: '#fff',
+                                headerTitleStyle: {
+                                    fontWeight: 'bold',
+                                },
                                 // When logging out, a pop animation feels intuitive
                                 animationTypeForReplace: state.isSignout ? 'pop' : 'push',
                             }}
