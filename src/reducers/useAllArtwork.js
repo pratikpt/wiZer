@@ -7,7 +7,6 @@ export const useAllArtwork = () => {
                 case 'FETCH_ALL_DATA':
                     return {
                         ...prevState,
-                        // data: action.token,
                         isLoading: false,
                     };
             }
