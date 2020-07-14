@@ -1,0 +1,1 @@
+export const GET_ALL_USERS = '/api/v2/mobile/sso'; // GET

@@ -16,6 +16,7 @@
 		2D02E4BD1E0B4A84006451C7 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		2D02E4BF1E0B4AB3006451C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2DCD954D1E0B4F2C00145EB5 /* wiZerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* wiZerTests.m */; };
+		30F7165A24B98DA8003B9985 /* File.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30F7165924B98DA8003B9985 /* File.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		AFEEA507D415BA02C19B31FE /* libPods-wiZer.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3ACADC54F3DD566EAFF9CC67 /* libPods-wiZer.a */; };
 		B61E479AF70A1B74DDAC1FD6 /* libPods-wiZer-wiZerTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A7294AC82271FF18C37076AC /* libPods-wiZer-wiZerTests.a */; };
@@ -58,6 +59,8 @@
 		2D02E4901E0B4A5D006451C7 /* wiZer-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "wiZer-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3034B48324B8520E00C06D79 /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = AntDesign.ttf; path = "../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf"; sourceTree = "<group>"; };
 		3034B48424B8520F00C06D79 /* MaterialIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
+		30F7165824B98DA8003B9985 /* wiZer-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "wiZer-Bridging-Header.h"; sourceTree = "<group>"; };
+		30F7165924B98DA8003B9985 /* File.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = File.swift; sourceTree = "<group>"; };
 		3ACADC54F3DD566EAFF9CC67 /* libPods-wiZer.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-wiZer.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		47563BE6D8A9F9DF6E2A04D0 /* Pods-wiZer-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wiZer-tvOSTests.release.xcconfig"; path = "Target Support Files/Pods-wiZer-tvOSTests/Pods-wiZer-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
 		63721A68E9626CD8A372B058 /* libPods-wiZer-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-wiZer-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -135,6 +138,8 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
+				30F7165924B98DA8003B9985 /* File.swift */,
+				30F7165824B98DA8003B9985 /* wiZer-Bridging-Header.h */,
 			);
 			name = wiZer;
 			sourceTree = "<group>";
@@ -305,7 +310,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
-						LastSwiftMigration = 1120;
+						LastSwiftMigration = 1110;
 					};
 					2D02E47A1E0B4A5D006451C7 = {
 						CreatedOnToolsVersion = 8.2.1;
@@ -644,6 +649,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
+				30F7165A24B98DA8003B9985 /* File.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -685,6 +691,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 8204FAC1A5129BC8FCEBF09A /* Pods-wiZer-wiZerTests.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -708,6 +715,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7D900B747701EAC47086D4EF /* Pods-wiZer-wiZerTests.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = wiZerTests/Info.plist;
@@ -741,6 +749,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = wiZer;
+				SWIFT_OBJC_BRIDGING_HEADER = "wiZer-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -763,6 +772,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = wiZer;
+				SWIFT_OBJC_BRIDGING_HEADER = "wiZer-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
