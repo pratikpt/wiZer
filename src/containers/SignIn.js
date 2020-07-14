@@ -15,10 +15,7 @@ const SignIn = () => {
     const nextField = useRef(null);
 
     const fadeAnim = useRef(new Animated.Value(1)).current;
-    useEffect(() => {
-        console.log("")
 
-    })
 
     const fadeIn = () => {
         setShowPassword(true)

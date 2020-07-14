@@ -167,7 +167,7 @@ const Routes = () => {
                                         headerTitle: () => (
                                             <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
                                                 <CustomText
-                                                    text={route.params.data.name}
+                                                    text={route.params.data.username}
                                                     size={30}
                                                     color='white'
                                                 />
@@ -182,36 +182,12 @@ const Routes = () => {
                                         headerBackTitleVisible: false,
 
                                     })}
-
-                                // options={{
-                                //     // headerShown: false,
-                                //     headerTintColor: '#fff',
-                                //     headerStyle: {
-                                //         backgroundColor: 'black'
-                                //     },
-                                //     headerBackTitleVisible: false,
-                                //     headerRight: (props) => (
-                                //         // <HeaderBackButton
-                                //         //   {...props}
-                                //         //   onPress={() => {
-                                //         //     // Do something
-                                //         //   }}
-                                //         // />
-                                //         <Text>Post</Text>
-                                //     ),
-                                // }} 
                                 />
                                 <Stack.Screen name="NewArt" component={NewArt}
                                     options={{
                                         headerTitle: false,
                                         headerBackTitleVisible: false,
                                         headerRight: (props) => (
-                                            // <HeaderBackButton
-                                            //   {...props}
-                                            //   onPress={() => {
-                                            //     // Do something
-                                            //   }}
-                                            // />
                                             <Text>Post</Text>
                                         ),
                                     }} />

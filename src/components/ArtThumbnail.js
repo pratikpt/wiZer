@@ -9,12 +9,14 @@ import CustomText from "./CustomText";
 
 const Item = ({ data, onPress }) => {
     return (
-        <TouchableOpacity style={styles.item} onPress={onPress}>
+        <View style={styles.item} >
             <Image source={require('../assets/hosp.jpg')} style={{ width: '100%', borderTopLeftRadius: 20, borderTopRightRadius: 20 }} />
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginVertical: '2%' }}>
 
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={styles.name}>{data.name}</Text>
+                    <TouchableOpacity onPress={onPress}>
+                        <Text style={styles.name}>{data.username}</Text>
+                    </TouchableOpacity>
                     {data.verified &&
                         <Stars name='stars' size={18} style={{ alignSelf: 'center', marginLeft: '2%' }} color='#fff' />
                     }
@@ -41,13 +43,14 @@ const Item = ({ data, onPress }) => {
                     </TouchableOpacity>
                 </View>
             </View>
-        </TouchableOpacity>
+        </View>
     )
 };
 
 const ArtThumbnail = ({ data }) => {
     const navigation = useNavigation();
     const [selectedId, setSelectedId] = useState(null);
+    console.log(data)
     const renderItem = ({ item }) => (
         <Item
             data={item}
@@ -60,19 +63,13 @@ const ArtThumbnail = ({ data }) => {
     );
 
     return (
-        <SafeAreaView style={styles.container}>
-            {/* <View style={{ flex: 1 }}> */}
-            <View style={{ marginBottom: 100 }} >
-                <FlatList
-                    data={data}
-                    renderItem={renderItem}
-                    keyExtractor={item => item.id}
-                    extraData={selectedId}
-                />
-                {/* <View style={{ marginBottom: 100 }} /> */}
-
-            </View>
-        </SafeAreaView >
+        <FlatList
+            key={item => item._id}
+            data={data}
+            renderItem={renderItem}
+            keyExtractor={item => item._id}
+            extraData={selectedId}
+        />
     );
 }
 
@@ -97,6 +94,7 @@ const styles = StyleSheet.create({
         shadowRadius: 6.68,
 
         elevation: 15,
+        marginHorizontal: '4%'
     },
     name: {
         fontSize: 28,
