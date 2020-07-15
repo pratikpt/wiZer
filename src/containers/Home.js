@@ -7,10 +7,14 @@ import AppHeader from '../components/AppHeader';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useAllArtwork } from '../reducers/useAllArtwork';
 import axios from 'axios'
+import LottieView from 'lottie-react-native';
+
 const Home = ({ navigation }) => {
     const [state, dispatch] = useAllArtwork()
     const [data, setData] = useState([])
     useEffect(() => {
+
+
         axios.get('http://localhost:3000/art/')
             .then(function (response) {
                 setData(response.data)
@@ -19,14 +23,22 @@ const Home = ({ navigation }) => {
                 // handle error
                 console.log(error);
             })
+
     }, [])
     return (
         <>
 
             <AppHeader user textColor='black' />
-            <ArtThumbnail
-                data={data}
-            />
+            {Array.isArray(data) && data.length ?
+
+                <ArtThumbnail
+                    data={data}
+                />
+                :
+                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', }}>
+                    <LottieView style={{ flex: 1 }} source={require('../assets/emptyState.json')} loop autoPlay />
+                </View>
+            }
             <TouchableOpacity style={styles.TouchableOpacityStyle} onPress={() => navigation.navigate('NewArt')} hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}>
                 <Icon name="fiber-new" size={50} color="#fff" />
             </TouchableOpacity>

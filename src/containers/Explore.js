@@ -9,28 +9,38 @@ import { useAllArtwork } from '../reducers/useAllArtwork';
 import axios from 'axios'
 import DismissKeyboard from '../components/DissmissKeyboard';
 import SearchBar from '../components/SearchBar';
+import LottieView from 'lottie-react-native';
+import { ExploreTabs } from '../Routes';
 
 const Explore = ({ navigation }) => {
     const [state, dispatch] = useAllArtwork()
     const [data, setData] = useState([])
     useEffect(() => {
-        axios.get('http://localhost:3000/users/')
-            .then(function (response) {
-                setData(response.data)
-            })
-            .catch(function (error) {
-                // handle error
-                console.log(error);
-            })
+
+        const fetchData = async () => {
+            const result = await axios(
+                'http://localhost:3000/users/',
+            );
+
+            setData(result.data);
+        };
+
+        fetchData();
     }, [])
     return (
         <>
-            {/* <DismissKeyboard> */}
             <SearchBar />
-            <ArtThumbnail
-                data={data}
-            />
-            {/* </DismissKeyboard> */}
+            <ExploreTabs />
+            {/* {Array.isArray(data) && data.length ?
+
+                <ArtThumbnail
+                    data={data}
+                />
+                :
+                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', }}>
+                    <LottieView style={{ flex: 1 }} source={require('../assets/emptyState.json')} loop autoPlay />
+                </View>
+            } */}
         </>
     );
 }
