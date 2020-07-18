@@ -307,7 +307,7 @@ const Routes = () => {
                                         headerTitle: false,
                                         headerBackTitleVisible: false,
                                         headerRight: (props) => (
-                                            <Text>Post</Text>
+                                            <Text style={{ marginHorizontal: 5 }}>Post</Text>
                                         ),
                                     }} />
                             </Stack.Navigator>
