@@ -4,6 +4,7 @@ import Icon from 'react-native-vector-icons/AntDesign';
 import LottieView from 'lottie-react-native';
 import Swiper from 'react-native-swiper'
 import TextAnimator from '../components/TextAnimator';
+import { dimensions } from '../utils/styles';
 
 const styles = StyleSheet.create({
     TouchableOpacityStyle: {
@@ -85,7 +86,9 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         backgroundColor: 'black'
     },
-    containerStyle: {},
+    containerStyle: {
+        bottom: dimensions.fullHeight * 0.30
+    },
     textStyle: {
         fontSize: 28,
         fontWeight: 'bold',
@@ -114,9 +117,10 @@ const SwiperComponent = ({ navigation }) => {
     return (
         <Swiper style={styles.wrapper} showsButtons={false} showsPagination loop={false} horizontal={false} activeDot={<View style={{ backgroundColor: 'black', width: 8, height: 8, borderRadius: 4, margin: 3 }} />}>
             <View style={styles.slide1}>
-                <LottieView source={require('../assets/kungfu.json')} loop autoPlay />
+                <LottieView source={require('../assets/india.json')} loop autoPlay />
+                {/* <LottieView source={require('../assets/kungfu.json')} loop autoPlay /> */}
                 <TextAnimator
-                    content='Spread wisdom the new way'
+                    content='Lets spread wisdom the new way'
                     textStyle={styles.textStyle4}
                     style={styles.containerStyle}
                     duration={500}

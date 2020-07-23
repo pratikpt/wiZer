@@ -1,1 +1,1 @@
-export const GET_ALL_USERS = '/users'; // GET
+export const GET_ALL_USERS = '/users/'; // GET

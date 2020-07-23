@@ -13,31 +13,46 @@ import { getAllUsers } from '../api/artwork-api';
 const Home = ({ navigation }) => {
     const [state, dispatch] = useAllArtwork()
     const [data, setData] = useState([])
+    const [loading, setLoading] = useState(true)
     useEffect(() => {
 
-        axios.get('https://damp-bayou-61720.herokuapp.com/art/')
+        // axios.get('https://damp-bayou-61720.herokuapp.com/art/')
+        axios.get('http://10.0.2.2:3000/art/')
             .then(function (response) {
                 setData(response.data)
+                setLoading(false)
             })
             .catch(function (error) {
                 // handle error
+                setLoading(false)
+
                 console.log(error);
             })
 
+        // const re = getAllUsers();
+        // console.log("asynchronous logging has val:", re)
     }, [])
     return (
         <>
 
             <AppHeader user textColor='black' />
-            {Array.isArray(data) && data.length ?
 
-                <ArtThumbnail
-                    data={data}
-                />
-                :
-                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', }}>
-                    <LottieView style={{ flex: 1 }} source={require('../assets/emptyState.json')} loop autoPlay />
-                </View>
+            {
+                loading ?
+                    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', }}>
+                        <LottieView style={{ flex: 1 }} source={require('../assets/loading.json')} loop autoPlay />
+                    </View>
+                    :
+
+                    Array.isArray(data) && data.length ?
+
+                        <ArtThumbnail
+                            data={data}
+                        />
+                        :
+                        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', }}>
+                            <LottieView style={{ flex: 1 }} source={require('../assets/emptyState.json')} loop autoPlay />
+                        </View>
             }
             <TouchableOpacity style={styles.TouchableOpacityStyle} onPress={() => navigation.navigate('NewArt')} hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}>
                 <Icon name="fiber-new" size={50} color="#fff" />
