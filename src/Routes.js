@@ -166,7 +166,7 @@ const Routes = () => {
                 // We will also need to handle errors if sign in failed
                 // After getting token, we need to persist the token using `AsyncStorage`
                 // In the example, we'll use a dummy token
-                // axios.post('https://damp-bayou-61720.herokuapp.com/users/add', data)
+                // axios.post('https://serene-waters-13545.herokuapp.com/users/add', data)
                 //     .then(function (response) {
                 //         AsyncStorage.setItem('userToken', 'dummy-auth-token')
 
@@ -198,7 +198,7 @@ const Routes = () => {
                 // We will also need to handle errors if sign up failed
                 // After getting token, we need to persist the token using `AsyncStorage`
                 // In the example, we'll use a dummy token
-                // axios.post('https://damp-bayou-61720.herokuapp.com/users/add', data)
+                // axios.post('https://serene-waters-13545.herokuapp.com/users/add', data)
                 //     .then(function (response) {
                 //         dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
                 //     })

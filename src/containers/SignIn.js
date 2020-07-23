@@ -17,7 +17,7 @@ const SignIn = () => {
     const nextField = useRef(null);
 
     const signUp = (data) => {
-        // axios.post('https://damp-bayou-61720.herokuapp.com/users/add', data)
+        // axios.post('https://serene-waters-13545.herokuapp.com/users/add', data)
         //     .then(function (response) {
         //     })
         //     .catch(function (error) {
@@ -26,7 +26,7 @@ const SignIn = () => {
         //     })
 
 
-        fetch('https://damp-bayou-61720.herokuapp.com/users/add', {
+        fetch('https://serene-waters-13545.herokuapp.com/users/add', {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'

@@ -14,7 +14,7 @@ const ArtScreen = ({ navigation }) => {
 
     //     const fetchData = async () => {
     //         const result = await axios.get(
-    //             'https://damp-bayou-61720.herokuapp.com/users/',
+    //             'https://serene-waters-13545.herokuapp.com/users/',
     //         );
     //         setLoading(false)
     //         setData(result.data);
@@ -25,7 +25,7 @@ const ArtScreen = ({ navigation }) => {
 
     useEffect(() => {
 
-        axios.get('https://damp-bayou-61720.herokuapp.com/art/')
+        axios.get('https://serene-waters-13545.herokuapp.com/art/')
             .then(function (response) {
                 setData(response.data)
                 setLoading(false)
