@@ -16,8 +16,7 @@ const Home = ({ navigation }) => {
     const [loading, setLoading] = useState(true)
     useEffect(() => {
 
-        // axios.get('https://damp-bayou-61720.herokuapp.com/art/')
-        axios.get('http://10.0.2.2:3000/art/')
+        axios.get('https://damp-bayou-61720.herokuapp.com/art/')
             .then(function (response) {
                 setData(response.data)
                 setLoading(false)
