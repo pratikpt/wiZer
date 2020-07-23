@@ -15,7 +15,8 @@ function headerWithoutToken() {
 
 export function api(withToken = true) {
     return Axios.create({
-        baseURL: 'https://damp-bayou-61720.herokuapp.com',
+        baseURL: 'https://localhost:3000',
+        // baseURL: 'https://damp-bayou-61720.herokuapp.com',
         headers: withToken ? headerWithToken() : headerWithoutToken(),
     });
 }
