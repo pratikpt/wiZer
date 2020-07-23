@@ -19,7 +19,7 @@ import CustomText from './components/CustomText';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Animated from 'react-native-reanimated';
 import ArtScreen from './containers/ArtScreen';
-
+import axios from 'axios'
 
 function MyTabBar({ state, descriptors, navigation, position }) {
     return (
@@ -166,8 +166,19 @@ const Routes = () => {
                 // We will also need to handle errors if sign in failed
                 // After getting token, we need to persist the token using `AsyncStorage`
                 // In the example, we'll use a dummy token
+                // axios.post('https://damp-bayou-61720.herokuapp.com/users/add', data)
+                //     .then(function (response) {
+                //         AsyncStorage.setItem('userToken', 'dummy-auth-token')
+
+                //         dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
+                //     })
+                //     .catch(function (error) {
+                //         // handle error
+                //         console.log(error);
+                //     })
                 try {
                     await AsyncStorage.setItem('userToken', 'dummy-auth-token')
+                    console.log(data)
                     dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
                 } catch (e) {
                     // saving error
@@ -187,7 +198,14 @@ const Routes = () => {
                 // We will also need to handle errors if sign up failed
                 // After getting token, we need to persist the token using `AsyncStorage`
                 // In the example, we'll use a dummy token
-
+                // axios.post('https://damp-bayou-61720.herokuapp.com/users/add', data)
+                //     .then(function (response) {
+                //         dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
+                //     })
+                //     .catch(function (error) {
+                //         // handle error
+                //         console.log(error);
+                //     })
                 dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
             },
         }),

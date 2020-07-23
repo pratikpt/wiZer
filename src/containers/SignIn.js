@@ -6,6 +6,7 @@ import DismissKeyboard from '../components/DissmissKeyboard';
 import CustomText from '../components/CustomText';
 import UI from '../components/UI';
 import { TextInput } from 'react-native-paper';
+import axios from 'axios'
 
 const SignIn = () => {
 
@@ -14,6 +15,39 @@ const SignIn = () => {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const nextField = useRef(null);
+
+    const signUp = (data) => {
+        // axios.post('https://damp-bayou-61720.herokuapp.com/users/add', data)
+        //     .then(function (response) {
+        //     })
+        //     .catch(function (error) {
+        //         // handle error
+        //         console.log(error);
+        //     })
+
+
+        fetch('https://damp-bayou-61720.herokuapp.com/users/add', {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(res => res.json())
+            .then(async (data) => {
+                try {
+                    console.log("dadadaa", data)
+
+                    //  await AsyncStorage.setItem('token',data.token)
+                    //  props.navigation.replace("home")
+                } catch (e) {
+                    console.log("error hai", e)
+                    Alert(e)
+                }
+            })
+
+
+    }
 
     const fadeAnim = useRef(new Animated.Value(1)).current;
 
