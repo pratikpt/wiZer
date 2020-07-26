@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { AuthContext } from '../Routes';
-import { TouchableOpacity, Text, View, Image, StyleSheet } from 'react-native';
+import { TouchableOpacity, Text, View, Image, StyleSheet, Alert } from 'react-native';
 import UI from '../components/UI';
 import { dimensions } from '../utils/styles';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -12,6 +12,28 @@ const Settings = ({ navigation }) => {
     const [loadingImage, setLoadingImage] = useState(false)
     const [profilePic, setProfilePic] = useState(null)
 
+    useEffect(() => {
+        console.log(profilePic, "ProfilePic")
+    })
+
+    const postDetails = () => {
+        const data = new FormData()
+        data.append("file", profilePic)
+
+        data.append("upload_preset", "z1x0beg1")
+        data.append("cloud_name", "cloudinaryart123321")
+        fetch("https://api.cloudinary.com/v1_1/cloudinaryart123321/image/upload", {
+            method: "post",
+            body: data
+        })
+            .then(res => res.json())
+            .then(data => {
+                setLoadingImage(false)
+            })
+            .catch(err => {
+                Alert.alert(err);
+            })
+    }
 
     const pickSingle = () => {
 
@@ -19,7 +41,7 @@ const Settings = ({ navigation }) => {
             width: 500,
             height: 500,
             cropping: true,
-            cropperCircleOverlay: true,
+            cropperCircleOverlay: false,
             sortOrder: 'none',
             compressImageMaxWidth: 1000,
             compressImageMaxHeight: 1000,
@@ -30,15 +52,13 @@ const Settings = ({ navigation }) => {
             cropperToolbarColor: 'white',
             cropperActiveWidgetColor: 'white',
             cropperToolbarWidgetColor: '#3498DB',
+            includeBase64: true
         })
             .then((image) => {
-                setProfilePic({
-                    uri: image.path,
-                    width: image.width,
-                    height: image.height,
-                    mime: image.mime,
 
-                });
+                setProfilePic(`data:${image.mime};base64,${image.data}`)
+                setLoadingImage(true)
+                postDetails()
             })
             .catch((e) => {
                 console.log(e);
@@ -50,7 +70,29 @@ const Settings = ({ navigation }) => {
             <View
                 style={styles.container}>
                 <View style={styles.imageContainer}>
-                    <Image source={profilePic ? profilePic : require('../assets/social-media.png')} style={styles.imageContainer} />
+
+                    {loadingImage ? <View
+                        style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                            alignSelf: "center",
+                            height: "40%",
+                            width: "40%"
+                        }}
+                    >
+                        <LottieView
+                            style={{
+                                height: "100%",
+                                width: "100%"
+                            }}
+                            source={require("../assets/loading.json")}
+                            loop={true}
+                            autoPlay
+                        />
+                    </View>
+                        :
+                        <Image source={profilePic ? { uri: profilePic } : require('../assets/social-media.png')} style={styles.imageContainer} />
+                    }
                     <TouchableOpacity
                         style={styles.editButton}
                         onPress={() => pickSingle()}
@@ -59,25 +101,7 @@ const Settings = ({ navigation }) => {
                     </TouchableOpacity>
                 </View>
 
-                {loadingImage ? <View
-                    style={{
-                        justifyContent: "center",
-                        alignItems: "center",
-                        alignSelf: "center",
-                        height: "40%",
-                        width: "40%"
-                    }}
-                >
-                    <LottieView
-                        style={{
-                            height: "100%",
-                            width: "100%"
-                        }}
-                        source={require("../assets/loading.json")}
-                        loop={true}
-                        autoPlay
-                    />
-                </View> : null}
+
                 <TouchableOpacity onPress={signOut} style={{}}>
                     <Text>Sign out</Text>
                 </TouchableOpacity>
@@ -109,14 +133,14 @@ const styles = StyleSheet.create({
     editButton: {
         borderRadius: profileImageWidth / 2.5 / 2,
         borderColor: "#FFFF",
-        borderWidth: 3,
+        borderWidth: 1,
         width: profileImageWidth / 2.9,
         height: profileImageWidth / 2.9,
         backgroundColor: "#E7ECEE",
         justifyContent: "center",
         alignItems: "center",
         position: "absolute",
-        bottom: -10,
+        bottom: -5,
         right: -10
     },
     editButtonImage: {

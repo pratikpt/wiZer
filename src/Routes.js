@@ -20,6 +20,9 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import Animated from 'react-native-reanimated';
 import ArtScreen from './containers/ArtScreen';
 import axios from 'axios'
+import VideoScreen from './containers/VideoScreen';
+import PhotoScreen from './containers/PhotoScreen';
+import SoundScreen from './containers/SoundScreen';
 
 function MyTabBar({ state, descriptors, navigation, position }) {
     return (
@@ -75,30 +78,6 @@ function MyTabBar({ state, descriptors, navigation, position }) {
                     </Pressable>
                 );
             })}
-        </View>
-    );
-}
-
-function VideoScreen() {
-    return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Text>Video!</Text>
-        </View>
-    );
-}
-
-function PhotoScreen() {
-    return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Text>Photo!</Text>
-        </View>
-    );
-}
-
-function SoundScreen() {
-    return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Text>Sound!</Text>
         </View>
     );
 }

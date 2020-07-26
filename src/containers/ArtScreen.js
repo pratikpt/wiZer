@@ -25,7 +25,7 @@ const ArtScreen = ({ navigation }) => {
 
     useEffect(() => {
 
-        axios.get('https://serene-waters-13545.herokuapp.com/art/')
+        axios.get('https://serene-waters-13545.herokuapp.com/users/')
             .then(function (response) {
                 setData(response.data)
                 setLoading(false)

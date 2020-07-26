@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#eb4034',
+        // backgroundColor: '#eb4034',
     },
     slide2: {
         flex: 1,
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Menlo',
         marginBottom: 14,
         opacity: 0.7,
-        color: '#696930',
+        color: 'black',
     },
     textStyle4: {
         fontSize: 28,
@@ -120,8 +120,8 @@ const SwiperComponent = ({ navigation }) => {
                 <LottieView source={require('../assets/india.json')} loop autoPlay />
                 {/* <LottieView source={require('../assets/kungfu.json')} loop autoPlay /> */}
                 <TextAnimator
-                    content='Lets spread wisdom the new way'
-                    textStyle={styles.textStyle4}
+                    content='Spread wisdom the new way'
+                    textStyle={styles.textStyle}
                     style={styles.containerStyle}
                     duration={500}
                     onFinish={_onFinish}

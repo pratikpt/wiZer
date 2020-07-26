@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text } from 'react-native'
-export default function CustomText({ fontFamily, opacity, maxWidth, selectable, ellipsizeMode, numberOfLines, flex, flexWrap, margin, size, color, text, weight, paddingLeft, paddingRight, marginVertical, paddingHorizontal, lineHeight, marginBottom, alignSelf, letterSpacing, marginTop, textAlign }) {
+export default function CustomText({ fontFamily, opacity, maxWidth, selectable, ellipsizeMode, numberOfLines, flex, flexWrap, margin, size, color, text, weight, paddingLeft, paddingRight, marginVertical, paddingHorizontal, textWrap, lineHeight, marginBottom, alignSelf, letterSpacing, marginTop, textAlign }) {
     return (
         <Text
             selectable={selectable}
@@ -27,7 +27,9 @@ export default function CustomText({ fontFamily, opacity, maxWidth, selectable, 
                 paddingHorizontal: paddingHorizontal,
                 textAlign: textAlign
             }}>
-            {text}
+            {textWrap && text.length > 15
+                ? text.substring(0, 12) + '...'
+                : text}
         </Text>
     )
 }
