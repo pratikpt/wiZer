@@ -189,9 +189,9 @@ export class VideoPlayer extends Component {
                     />
                 </TouchableOpacity>
 
-                {/* <View style={styles.controls}>
+                <View style={styles.controls}>
                     <View style={styles.generalControls}>
-                       
+
                         {
                             (this.state.filterEnabled) ?
                                 <View style={styles.skinControl}>
@@ -249,7 +249,7 @@ export class VideoPlayer extends Component {
                             <View style={[styles.innerProgressRemaining, { flex: flexRemaining }]} />
                         </View>
                     </View>
-                </View> */}
+                </View>
             </View>
         );
     }
@@ -318,6 +318,8 @@ const styles = StyleSheet.create({
         left: 0,
         bottom: 0,
         right: 0,
+        // backgroundColor: 'black',
+
     },
     controls: {
         backgroundColor: "transparent",
@@ -383,7 +385,7 @@ const styles = StyleSheet.create({
     controlOption: {
         alignSelf: 'center',
         fontSize: 11,
-        color: "white",
+        color: "black",
         paddingLeft: 2,
         paddingRight: 2,
         lineHeight: 12,
